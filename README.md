@@ -2,6 +2,8 @@
 
 An illustrated notebook-page keepsake for writing small promises with someone special.
 
+**Live demo:** https://astafofo.github.io/pinky-promise/
+
 ## Features
 
 - Add up to eight promises from gentle suggestions or write your own; include optional dates.
