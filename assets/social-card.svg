@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f4e9"/>
+  <rect x="168" y="78" width="864" height="470" rx="12" fill="#fffcf2" stroke="#d8d0bd" stroke-width="6"/>
+  <path d="M230 105v415" stroke="#d65b50" stroke-opacity=".42" stroke-width="4"/>
+  <path d="M185 176h830M185 237h830M185 298h830M185 359h830M185 420h830M185 481h830" stroke="#79b4d4" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M372 342c42-28 68-43 105-54l39-41c12-12 24-2 17 10l-18 24 40-35c14-12 25 3 12 14l-33 30 47-28c14-8 23 7 9 16l-45 30 33-10c14-4 18 12 4 18l-46 21c-25 11-49 14-71 12l-54 42z" fill="#f3c59c" stroke="#8c695a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M828 342c-42-28-68-43-105-54l-39-41c-12-12-24-2-17 10l18 24-40-35c-14-12-25 3-12 14l33 30-47-28c-14-8-23 7-9 16l45 30-33-10c-14-4-18 12-4 18l46 21c25 11 49 14 71 12l54 42z" fill="#edb98e" stroke="#8c695a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M593 321c-7-11-24-9-26 2-2 12 19 25 26 31 7-6 28-19 26-31-2-11-19-13-26-2z" fill="#d65b50"/>
+  <text x="600" y="68" text-anchor="middle" fill="#403934" font-family="Georgia,serif" font-size="46">Small promises, big enough to keep.</text>
+  <text x="600" y="595" text-anchor="middle" fill="#bd5b50" font-family="Georgia,serif" font-size="24">PINKY PROMISE · A LITTLE KEEPSAKE MAKER</text>
+</svg>

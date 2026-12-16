@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1df">
+  <meta name="description" content="Make a little illustrated promise keepsake with someone special.">
+  <meta property="og:title" content="Pinky Promise — a little keepsake">
+  <meta property="og:description" content="Write a promise together on a hand-drawn notebook page.">
+  <meta property="og:image" content="https://astafofo.github.io/pinky-promise/assets/social-card.svg">
+  <title>Pinky Promise — a little keepsake</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Schoolbell&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-badge" aria-hidden="true">p!</span><span>pinky promise<small>a little keepsake maker</small></span></a>
+      <span class="top-note"><span>✿</span> made for keeping</span>
+      <button class="share-top" id="share-open" type="button"><span aria-hidden="true">↗</span> Send this promise</button>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">A NOTE BETWEEN TWO PEOPLE</p><h1>Small promises,<br><em>big enough to keep.</em></h1></div>
+      <p class="intro-copy">A page for the things you want to do together, written in your own words.</p>
+    </section>
+    <p class="global-status" id="global-status" role="status" aria-live="polite" hidden></p>
+
+    <section class="notebook" id="notebook" aria-label="Promise notebook">
+      <div class="spiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="paper-page">
+        <div class="paperclip" aria-hidden="true"><img src="assets/paperclip.svg" alt=""></div>
+        <div class="notebook-heading"><span class="page-stamp">PAGE NO. <b>02</b></span><span class="date-stamp" id="today-stamp"></span></div>
+        <h2 class="page-title">Things we'll try to keep</h2>
+        <div class="name-row">
+          <label><span>From</span><input id="name-one" maxlength="24" placeholder="Your name" aria-label="First person's name"></label>
+          <span class="name-ampersand" aria-hidden="true">&</span>
+          <label><span>For</span><input id="name-two" maxlength="24" placeholder="Their name" aria-label="Second person's name"></label>
+        </div>
+        <div class="promise-list" id="promise-list" aria-live="polite"></div>
+        <div class="promise-composer" id="promise-composer">
+          <label for="promise-preset" class="composer-label">ADD A PROMISE</label>
+          <div class="composer-row">
+            <select id="promise-preset" aria-label="Choose a promise idea">
+              <option value="">Pick a little idea…</option>
+              <option value="Take a slow walk together, with nowhere to be.">Take a slow walk together</option>
+              <option value="Make something delicious, even if it gets a little messy.">Make something delicious</option>
+              <option value="Remember to ask how the other one is really doing.">Ask how you're really doing</option>
+              <option value="Save one ordinary afternoon for an adventure.">Save an afternoon for an adventure</option>
+              <option value="Be there for the small things, not just the big ones.">Show up for the small things</option>
+              <option value="custom">Write our own…</option>
+            </select>
+            <input id="promise-custom" maxlength="120" placeholder="Our own promise..." aria-label="Write your own promise" hidden>
+            <input id="promise-date" type="date" aria-label="Optional date for this promise">
+            <button id="add-promise" class="add-promise" type="button">＋ Add</button>
+          </div>
+        </div>
+        <label class="note-label" for="personal-note">A LITTLE NOTE IN THE MARGIN</label>
+        <textarea id="personal-note" maxlength="180" rows="2" placeholder="P.S. Don't forget the blanket..."></textarea>
+        <div class="doodle-area">
+          <div class="doodle-title">A DOODLE FOR THE PAGE <span>choose one</span></div>
+          <div class="doodle-options" role="group" aria-label="Decorative doodle">
+            <button type="button" class="doodle-option selected" data-doodle="heart" aria-pressed="true" aria-label="Heart doodle">♡</button>
+            <button type="button" class="doodle-option" data-doodle="flower" aria-pressed="false" aria-label="Flower doodle">✿</button>
+            <button type="button" class="doodle-option" data-doodle="star" aria-pressed="false" aria-label="Star doodle">✦</button>
+            <button type="button" class="doodle-option" data-doodle="smile" aria-pressed="false" aria-label="Smiley doodle">☻</button>
+          </div>
+          <div class="margin-doodle" id="margin-doodle" aria-hidden="true">♡</div>
+        </div>
+        <div class="hands-scene" id="hands-scene">
+          <img class="hands-art" src="assets/pinky-hands.svg" alt="Two hands reaching toward one another to make a pinky promise">
+          <svg class="pinky-thread" viewBox="0 0 220 130" aria-hidden="true"><path d="M66 74 C82 53 89 92 110 67 C131 43 139 82 155 61"/></svg>
+          <span class="hands-caption" id="hands-caption">link your pinkies when it feels right</span>
+        </div>
+        <div class="signature-row">
+          <label><span>your very own signature</span><input id="signature-one" maxlength="28" placeholder="sign here"></label>
+          <span class="signature-mark" aria-hidden="true">♡</span>
+          <label><span>and yours, too</span><input id="signature-two" maxlength="28" placeholder="and here"></label>
+        </div>
+        <div class="paper-footer"><span>made with care, not pressure</span><span>✿</span></div>
+      </div>
+    </section>
+
+    <section class="actions-row" aria-label="Keepsake actions">
+      <div class="response-controls" id="response-controls" hidden>
+        <p id="response-prompt">Would you like to make this promise?</p>
+        <button id="accept-promise" class="accept-button" type="button">I'll try ♡</button>
+        <button id="decline-promise" class="decline-button" type="button">Not this one</button>
+        <span id="response-note" role="status" aria-live="polite"></span>
+      </div>
+      <div class="owner-controls" id="owner-controls">
+        <p><span class="privacy-lock">⌑</span> Your words stay in your link and this browser.</p>
+        <div>
+          <button id="link-pinkies" class="link-button" type="button"><span>♡</span> Link pinkies</button>
+          <button id="download-certificate" class="download-button" type="button">↓ Promise card</button>
+          <button id="print-page" class="print-button" type="button">Print keepsake</button>
+        </div>
+      </div>
+    </section>
+    <footer><span>A promise is an invitation, not an obligation.</span><span>Drawn in the margins, kept in the heart.</span></footer>
+  </main>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+    <p class="eyebrow">A LITTLE PAGE TO SHARE</p><h2 id="share-title">Send this keepsake.</h2>
+    <p>Your names, promises, and notes are in the link itself. Anyone with the link can read them, so don't include private information.</p>
+    <button id="copy-link" class="share-copy" type="button">Copy promise link <span>↗</span></button>
+    <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>

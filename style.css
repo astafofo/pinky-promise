@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  --ink: #383433;
+  --paper: #fffcf2;
+  --red: #d65b50;
+  --blue: #79b4d4;
+  --yellow: #e6bf50;
+  --line: #e5dfce;
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: #f7f4e9; color: var(--ink); }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; color: inherit; }
+.page { width: min(1050px, calc(100% - 48px)); margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 73px; border-bottom: 1px solid #e6e1d4; }
+.brand { display: flex; align-items: center; gap: 9px; color: #393533; font: 16px "Schoolbell", cursive; text-decoration: none; }
+.brand-badge { display: grid; width: 34px; height: 34px; place-items: center; border: 2px solid #d65b50; border-radius: 50%; color: #d65b50; font: 18px "Schoolbell", cursive; transform: rotate(-8deg); }
+.brand small { display: block; margin-top: 2px; color: #9c9184; font: 14px "Patrick Hand", cursive; }
+.top-note { margin: 0; color: #a2937f; font: 17px "Patrick Hand", cursive; }
+.top-note span { color: #d65b50; }
+.share-top { padding: 9px 13px; border: 1px solid #e3d8c4; border-radius: 99px; background: #fffdf6; color: #8c7865; font: 14px "Patrick Hand", cursive; }
+.share-top:hover { border-color: #d65b50; color: #b94d44; }
+.intro { display: flex; align-items: end; justify-content: space-between; gap: 25px; padding: 31px 0 22px; }
+.eyebrow { margin: 0 0 7px; color: #bd5b50; font-size: 9px; letter-spacing: .13em; }
+h1 { margin: 0; color: #3b3532; font: 28px/1.35 "Schoolbell", cursive; }
+h1 em { color: #d65b50; font: 35px "Patrick Hand", cursive; }
+.intro-copy { max-width: 310px; margin: 0 0 4px; color: #8c8375; font: 19px/1.35 "Patrick Hand", cursive; }
+.global-status { margin: 0 auto 12px; max-width: 855px; padding: 8px 11px; border-left: 3px solid #d65b50; background: #fffaf0; color: #826f5e; font: 15px "Patrick Hand", cursive; }
+.notebook { position: relative; display: grid; grid-template-columns: 39px 1fr; max-width: 855px; margin: 0 auto; filter: drop-shadow(0 13px 15px rgb(75 64 48 / 12%)); }
+.spiral { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-around; align-items: center; padding: 15px 0; background: #e8e2d5; border: 1px solid #d4ccbb; border-right: 0; }
+.spiral i { width: 23px; height: 12px; border: 2px solid #9a9690; border-radius: 50%; background: #c4c0b9; box-shadow: inset 0 1px 2px rgb(0 0 0 / 15%); }
+.paper-page { position: relative; min-height: 640px; padding: 27px 45px 20px; border: 1px solid #ddd6c4; background: var(--paper); background-image: linear-gradient(90deg, transparent 0, transparent 44px, rgb(214 91 80 / 26%) 45px, transparent 46px), repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgb(121 177 207 / 28%) 32px); }
+.paper-page::before { position: absolute; top: 0; right: 0; width: 44px; height: 44px; content: ""; background: linear-gradient(135deg, transparent 50%, #eee8d8 51%); }
+.paperclip { position: absolute; top: -11px; right: 94px; z-index: 2; width: 30px; height: 55px; transform: rotate(12deg); }
+.paperclip img { width: 100%; height: 100%; }
+.notebook-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: #a09481; font-size: 11px; letter-spacing: .08em; }
+.page-stamp b { color: #d65b50; font-weight: 400; }
+.date-stamp { color: #8b9b9d; font: 15px "Patrick Hand", cursive; }
+.page-title { margin: 0 0 17px; color: #3d3936; font: 24px "Schoolbell", cursive; }
+.name-row { display: flex; align-items: end; gap: 15px; max-width: 585px; margin-bottom: 12px; }
+.name-row label, .signature-row label { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.name-row label span { color: #877d70; font: 15px "Patrick Hand", cursive; }
+.name-row input { width: 100%; padding: 2px 3px 4px; border: 0; border-bottom: 1px dashed #c1b6a2; outline: 0; background: transparent; color: #d65b50; font: 20px "Schoolbell", cursive; }
+.name-row input::placeholder { color: #c0b5a4; }
+.name-ampersand { color: #e4b84d; font: 26px "Schoolbell", cursive; }
+.promise-list { display: flex; max-width: 605px; flex-direction: column; gap: 2px; }
+.empty-message { margin: 5px 0; color: #a29786; font: 16px "Patrick Hand", cursive; }
+.promise-item { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 24px; align-items: start; gap: 9px; min-height: 38px; padding: 6px 0 3px; border-bottom: 1px dashed rgb(118 177 207 / 30%); color: #4b4740; }
+.promise-check { width: 17px; height: 17px; margin: 2px 0 0 3px; accent-color: #d65b50; cursor: pointer; }
+.promise-text { font: 17px/1.25 "Patrick Hand", cursive; }
+.promise-item.done .promise-text { color: #999187; text-decoration: line-through; text-decoration-color: #d65b50; }
+.promise-date { padding-top: 3px; color: #928676; font: 13px "Patrick Hand", cursive; white-space: nowrap; }
+.remove-promise { width: 22px; height: 22px; border: 0; background: transparent; color: #b7a99a; font-size: 17px; }
+.remove-promise:hover { color: #c65047; }
+.promise-composer { margin: 14px 0 10px; }
+.composer-label, .note-label { display: block; margin-bottom: 5px; color: #a0594e; font: 11px "Schoolbell", cursive; letter-spacing: .06em; }
+.composer-row { display: flex; gap: 7px; max-width: 620px; }
+.composer-row select, .composer-row input { min-width: 0; min-height: 32px; padding: 3px 8px; border: 1px solid #ded5c4; border-radius: 2px; background: #fffef9; color: #635a4d; font: 14px "Patrick Hand", cursive; }
+.composer-row select { flex: 1.4; }
+.composer-row input { flex: .85; }
+.composer-row input[type=date] { flex: .7; }
+.composer-row input[hidden] { display: none; }
+.add-promise { min-width: 70px; border: 1px solid #d65b50; border-radius: 2px; background: #d65b50; color: white; font: 14px "Patrick Hand", cursive; }
+.add-promise:hover { background: #bc4e45; }
+.note-label { margin-top: 14px; }
+#personal-note { display: block; width: min(100%, 590px); min-height: 51px; padding: 4px 4px; border: 0; border-bottom: 1px dashed #c9bcaa; outline: 0; background: transparent; color: #625a4f; font: 17px/1.45 "Patrick Hand", cursive; resize: vertical; }
+#personal-note::placeholder { color: #baaea0; }
+.doodle-area { position: relative; margin-top: 11px; }
+.doodle-title { color: #9b6456; font: 10px "Schoolbell", cursive; letter-spacing: .06em; }
+.doodle-title span { margin-left: 5px; color: #aa9e8d; font: 13px "Patrick Hand", cursive; letter-spacing: 0; }
+.doodle-options { display: flex; gap: 4px; margin-top: 5px; }
+.doodle-option { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid transparent; background: transparent; color: #d65b50; font: 20px "Schoolbell", cursive; }
+.doodle-option:nth-child(2) { color: #e1b54a; }
+.doodle-option:nth-child(3) { color: #6ea8c7; }
+.doodle-option:nth-child(4) { color: #7e9f83; }
+.doodle-option.selected { border-color: #d8cbb5; border-radius: 50%; background: #fffaf0; }
+.margin-doodle { position: absolute; top: 4px; right: 18px; color: #d65b50; font: 32px "Schoolbell", cursive; transform: rotate(-12deg); }
+.hands-scene { position: relative; display: flex; width: min(240px, 42%); height: 102px; align-items: center; justify-content: center; margin: 7px auto 0; }
+.hands-art { width: 100%; max-height: 92px; object-fit: contain; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.pinky-thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pinky-thread path { fill: none; stroke: #d65b50; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 150; stroke-dashoffset: 150; transition: stroke-dashoffset .75s ease .17s; }
+.hands-scene.linked .hands-art { transform: scale(1.05) translateY(-2px); }
+.hands-scene.linked .pinky-thread path { stroke-dashoffset: 0; }
+.hands-caption { position: absolute; bottom: -3px; left: 50%; width: max-content; color: #9d8f7e; font: 14px "Patrick Hand", cursive; transform: translateX(-50%); }
+.signature-row { display: flex; max-width: 590px; align-items: end; gap: 18px; margin-top: 15px; }
+.signature-row label span { color: #968979; font: 13px "Patrick Hand", cursive; }
+.signature-row input { width: 100%; padding: 3px 2px; border: 0; border-bottom: 1px solid #bcae99; outline: 0; background: transparent; color: #d65b50; font: 19px "Schoolbell", cursive; }
+.signature-row input::placeholder { color: #c6baaa; font: 17px "Patrick Hand", cursive; }
+.signature-mark { color: #d65b50; font: 17px "Schoolbell", cursive; }
+.paper-footer { display: flex; justify-content: space-between; max-width: 590px; margin-top: 13px; color: #9a8f80; font: 13px "Patrick Hand", cursive; }
+.paper-footer span:last-child { color: #d6ad4a; }
+.actions-row { max-width: 855px; margin: 18px auto 0; }
+.owner-controls { display: flex; align-items: center; justify-content: space-between; gap: 13px; }
+.owner-controls p { margin: 0; color: #988e7f; font: 15px "Patrick Hand", cursive; }
+.privacy-lock { color: #7195a4; }
+.owner-controls > div { display: flex; gap: 7px; }
+.link-button, .download-button, .print-button, .accept-button, .decline-button { min-height: 35px; padding: 0 11px; border-radius: 99px; font: 14px "Patrick Hand", cursive; }
+.link-button { border: 0; background: #d65b50; color: white; }
+.link-button:hover { background: #bd4d44; }
+.link-button span { margin-right: 3px; }
+.download-button, .print-button { border: 1px solid #d9d0bf; background: #fffdf5; color: #807668; }
+.download-button:hover, .print-button:hover { border-color: #7da8bb; }
+.response-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 9px; }
+.response-controls p { flex-basis: 100%; margin: 0 0 3px; color: #806f5e; text-align: center; font: 20px "Patrick Hand", cursive; }
+.accept-button { border: 0; background: #d65b50; color: white; }
+.decline-button { border: 1px solid #d9d0bf; background: #fffdf5; color: #84796b; }
+#response-note { color: #8e7c6a; font: 15px "Patrick Hand", cursive; }
+footer { display: flex; justify-content: space-between; gap: 12px; max-width: 855px; margin: 15px auto 25px; color: #a29888; font: 15px "Patrick Hand", cursive; }
+dialog { width: min(430px, calc(100% - 28px)); padding: 31px; border: 1px solid #ddd2bc; background: #fffdf5; color: #403934; box-shadow: 0 20px 70px rgb(54 44 31 / 22%); }
+dialog::backdrop { background: rgb(54 47 39 / 38%); backdrop-filter: blur(3px); }
+dialog h2 { margin: 5px 0 10px; color: #3e3833; font: 24px "Schoolbell", cursive; }
+dialog > p:not(.eyebrow):not(.share-status) { color: #817669; font: 17px/1.45 "Patrick Hand", cursive; }
+.dialog-close-form { position: absolute; top: 9px; right: 12px; }
+.dialog-close { border: 0; background: transparent; color: #988b79; font-size: 23px; }
+.share-copy { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: #d65b50; color: white; font: 15px "Patrick Hand", cursive; }
+.share-status { min-height: 1.2em; color: #8d7f6d; font: 14px "Patrick Hand", cursive; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #4e97bd; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.linked-pulse { animation: linkedPulse .55s ease; }
+.crayon-mark .paper-page { animation: crayonMark .4s ease both; }
+@keyframes linkedPulse { 0% { transform: scale(1); } 50% { transform: scale(1.025); } 100% { transform: scale(1); } }
+@keyframes crayonMark { 0% { filter: saturate(1); } 35% { filter: saturate(1.25) contrast(1.02); } 100% { filter: saturate(1); } }
+@media print {
+  @page { margin: 12mm; }
+  body { background: white; }
+  .page { width: 100%; }
+  .topbar, .intro, .promise-composer, .doodle-options, .actions-row, footer { display: none !important; }
+  .notebook { max-width: none; filter: none; }
+  .paper-page { min-height: 260mm; }
+  .doodle-title { display: none; }
+  .hands-scene { width: 190px; }
+}
+@media (max-width: 700px) {
+  .page { width: min(100% - 28px, 540px); }
+  .topbar { min-height: 64px; }
+  .top-note { display: none; }
+  .intro { align-items: start; flex-direction: column; gap: 7px; padding: 24px 0 17px; }
+  h1 { font-size: 24px; }
+  h1 em { font-size: 30px; }
+  .intro-copy { max-width: 350px; margin: 0; font-size: 17px; }
+  .notebook { grid-template-columns: 25px 1fr; }
+  .spiral i { width: 16px; height: 9px; }
+  .paper-page { min-height: 630px; padding: 22px 18px 17px 26px; background-image: linear-gradient(90deg, transparent 0, transparent 23px, rgb(214 91 80 / 23%) 24px, transparent 25px), repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgb(121 177 207 / 26%) 32px); }
+  .page-title { font-size: 20px; }
+  .paperclip { right: 41px; }
+  .name-row { gap: 7px; }
+  .name-row input { font-size: 17px; }
+  .promise-item { grid-template-columns: 19px minmax(0,1fr) auto 20px; gap: 5px; }
+  .promise-text { font-size: 15px; }
+  .promise-date { font-size: 11px; }
+  .composer-row { flex-wrap: wrap; }
+  .composer-row select { flex-basis: 100%; }
+  .composer-row input { flex: 1; }
+  .composer-row input[type=date] { flex: .8; }
+  .add-promise { min-width: 62px; }
+  #personal-note { font-size: 15px; }
+  .margin-doodle { right: 3px; }
+  .hands-scene { width: 205px; height: 90px; }
+  .signature-row { gap: 8px; margin-top: 17px; }
+  .signature-row label span { font-size: 11px; }
+  .signature-row input { font-size: 16px; }
+  .owner-controls { align-items: start; flex-direction: column; }
+  .owner-controls > div { flex-wrap: wrap; }
+  footer { flex-direction: column; gap: 3px; }
+}
+@media (max-width: 390px) {
+  .page { width: calc(100% - 18px); }
+  .share-top { padding: 8px 9px; font-size: 12px; }
+  .brand { font-size: 14px; }
+  .name-row { gap: 5px; }
+  .name-row label span { font-size: 13px; }
+  .promise-item { grid-template-columns: 17px minmax(0,1fr) 19px; }
+  .promise-date { display: none; }
+  .paper-page { padding-right: 12px; }
+}
